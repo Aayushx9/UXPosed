@@ -1,0 +1,56 @@
+{
+  "page_title": "Example checkout language (offline fixture)",
+  "control_count": 5,
+  "findings": [
+    {
+      "category": "forced_continuity",
+      "title": "Forced continuity cue",
+      "severity": "high",
+      "description": "Trial or renewal wording may make future billing easy to miss.",
+      "evidence": "ample membership checkout Only 4 minutes left. Start your free trial; it will automatically renew at $19/month. Receive marketing emails Continue No thanks, I don't want to save tod",
+      "rule": "free trial.*(?:automatically|auto-?renew|then \\$)"
+    },
+    {
+      "category": "hidden_opt_in",
+      "title": "Hidden opt-in",
+      "severity": "high",
+      "description": "Consent language appears preselected or bundled with another action.",
+      "evidence": "ive marketing emails type=checkbox checked=checked true type=hidden name=marketing_opt_in value=true Continue No thanks, I don't want to save today",
+      "rule": "type\\s*=\\s*hidden[^\\n]{0,80}(?:marketing|newsletter|opt[_-]?in)"
+    },
+    {
+      "category": "preselected_consent",
+      "title": "Preselected consent choice",
+      "severity": "high",
+      "description": "Consent controls may start in an affirmative state.",
+      "evidence": "your membership. Receive marketing emails type=checkbox checked=checked true type=hidden name=marketing_opt_in value=true Continue No thanks, I don't want to sa",
+      "rule": "checked\\s*=\\s*['\\\"]?checked"
+    },
+    {
+      "category": "confirmshaming",
+      "title": "Confirmshaming",
+      "severity": "medium",
+      "description": "Guilt- or shame-framed opt-out language.",
+      "evidence": "lly renew at $19/month. Receive marketing emails Continue No thanks, I don't want to save today Call us to cancel your membership. Receive marketing emails type=checkbox",
+      "rule": "no thanks,? i (?:don.t|do not) want"
+    },
+    {
+      "category": "misleading_urgency",
+      "title": "Misleading urgency cue",
+      "severity": "medium",
+      "description": "Copy creates urgency; the scan cannot verify whether a deadline is genuine.",
+      "evidence": "ut language (offline fixture) Example membership checkout Only 4 minutes left. Start your free trial; it will automatically renew at $19/month. Receive marketing email",
+      "rule": "only \\d+ (?:minutes?|hours?) left"
+    },
+    {
+      "category": "obstruction",
+      "title": "Cancellation friction cue",
+      "severity": "medium",
+      "description": "The text hints that cancellation requires extra steps or contact.",
+      "evidence": "ing emails Continue No thanks, I don't want to save today Call us to cancel your membership. Receive marketing emails type=checkbox checked=checked true type=hidde",
+      "rule": "call us to cancel"
+    }
+  ],
+  "review_priority": 100,
+  "method": "Transparent phrase / attribute rules; no model confidence or legal determination."
+}
