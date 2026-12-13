@@ -1,19 +1,28 @@
-# UXPosed — Evidence-Led Interface Review
+![UXPosed — UX research, interface diagnostics, and evidence review](assets/readme/uxposed-banner.svg)
 
-> **Project website: [UXPosed on GitHub Pages](https://aayushx9.github.io/UXPosed/)** — verified live (HTTP 200; title matched on 2026-12-12).  
-> Repository: [Aayushx9/UXPosed](https://github.com/Aayushx9/UXPosed)
+# UXPosed · Evidence-Led Interface Review
 
-UXPosed scans webpage copy and controls for phrases or attributes associated with potentially manipulative interface patterns. It addresses the need for transparent, reviewable evidence: each result includes a rule, severity cue, and nearby evidence excerpt rather than an opaque model confidence.
+> **Current public site** (the redesign shown below is local and not deployed): [aayushx9.github.io/UXPosed](https://aayushx9.github.io/UXPosed/) · **Repository:** [Aayushx9/UXPosed](https://github.com/Aayushx9/UXPosed)
 
-![UXPosed Gradio app with findings from user-submitted HTML](assets/screenshots/interactive-demo.png)
+UXPosed helps researchers inspect supplied interface markup for potentially manipulative copy or control cues. Its browser analyzer uses the project's eight explicit rules and returns the matched category, severity cue, and supporting text. The output is a prompt for human review—not a verdict.
 
-## Features and workflow
+![UXPosed browser analyzer showing user-supplied HTML, rule matches, severity, and evidence](assets/readme/uxposed-interactive-demo.png)
 
-- Submit a public webpage URL or paste HTML source.
-- Parse page text and controls with Requests and BeautifulSoup.
-- Apply eight explicit rules covering confirmshaming, hidden opt-in, urgency, forced continuity, sneaking, cancellation friction, misleading button wording, and preselected consent.
-- Display severity, exact evidence context, and rule category in the interactive app.
-- Use the bundled offline checkout fixture for repeatable analysis.
+[View the full-page website capture](assets/readme/uxposed-website-final.png)
+
+## How the scan works
+
+![UXPosed local analysis flow from HTML to rule matches and human review](assets/readme/uxposed-workflow.svg)
+
+The Python package uses Requests/BeautifulSoup for optional fetching/parsing and a fixed regex/attribute taxonomy. The Pages analyzer accepts pasted HTML or a local `.html` file, strips scripts/styles in a detached browser document, and runs the same rule expressions locally. It does not crawl a URL, execute JavaScript, or upload source.
+
+Rules cover confirmshaming, hidden opt-in, urgency, forced continuity, possible sneaking, cancellation friction, misleading button wording, and preselected consent. The sample checkout fixture produces six matches.
+
+![Actual rule counts from the one deliberately constructed offline fixture](assets/plots/darkpatterns-taxonomy-findings.png)
+
+## Technology stack
+
+Python, Requests, BeautifulSoup, regular expressions, pandas, and Gradio for the Python analyzer; the supplied-HTML Pages analyzer uses browser-native DOM parsing and JavaScript.
 
 ## Run locally
 
@@ -21,24 +30,15 @@ UXPosed scans webpage copy and controls for phrases or attributes associated wit
 python -m venv .venv
 # Activate the environment, then:
 python -m pip install -r requirements.txt
-python -m src.demo                 # analyze the offline HTML fixture
-python -m src.app                  # launch at http://127.0.0.1:7860
+python -m src.demo                 # reproduce the offline sample report
+python -m src.app                  # optional Python URL/HTML interface
 python -m pytest -q
+python -m http.server 8000 --directory docs   # static website at localhost:8000
 ```
 
-URL analysis is optional; it fetches public HTTP(S) pages under size/time bounds. The scanner does not run page JavaScript, bypass access controls, or represent the rendered behavior of a dynamic site.
+## Notebook and limits
 
-## Notebook
+- [Full executable notebook](notebooks/FULL_NOTEBOOK_UXPosed.ipynb) · [Open in Colab](https://colab.research.google.com/github/Aayushx9/UXPosed/blob/main/notebooks/FULL_NOTEBOOK_UXPosed.ipynb)
+- [Compact offline walkthrough](notebooks/demo.ipynb)
 
-- Full executable notebook: [`notebooks/FULL_NOTEBOOK_UXPosed.ipynb`](notebooks/FULL_NOTEBOOK_UXPosed.ipynb)
-- [Google Colab link — pending upload of this notebook to the repository](https://colab.research.google.com/github/Aayushx9/UXPosed/blob/main/notebooks/FULL_NOTEBOOK_UXPosed.ipynb)
-
-The notebook installs project requirements, runs offline and user-supplied HTML through the same rule engine, and launches the app. Colab sharing creates a temporary session URL only.
-
-## Results and limitations
-
-The intentionally constructed offline fixture returns six rule matches. This is a fixture check, not a benchmark or prevalence estimate. Phrase rules may miss paraphrases and produce false positives; severity is a transparent review priority, not a legal rating, model probability, or conclusion about intent. No evidence supporting a prior 50-checkout benchmark was found, so that claim is not carried forward.
-
-## Credits and license
-
-There is no external training dataset; the included checkout HTML is a constructed fixture. No project license has been selected. The Pages website is a static presentation and does not run the Python scanner.
+Phrase rules can miss paraphrases and context or flag legitimate copy. They do not evaluate screenshots, usability, WCAG conformance, user intent, or legal compliance. The one constructed fixture is not a prevalence sample. The Python URL fetcher has incomplete private-address/redirect checks; do not expose it as a public URL-scanning service until those checks are hardened. No external dataset is used. **Author:** Aayush Bharadwaj. No project license is selected.
