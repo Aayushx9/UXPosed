@@ -1,23 +1,44 @@
-# UXPosed · Evidence-led interface review
+# UXPosed — Evidence-Led Interface Review
 
-A Python web-text analysis pipeline for potentially manipulative interface patterns. `requests` and BeautifulSoup extract visible copy and controls; an explicit rule taxonomy returns category, severity cue, and a nearby evidence excerpt. The bundled HTML fixture runs offline and the test suite covers rule behavior. Fetching public URLs is an optional Python operation—not a GitHub Pages feature.
+> **Project website: [UXPosed on GitHub Pages](https://aayushx9.github.io/UXPosed/)** — verified live (HTTP 200; title matched on 2026-12-12).  
+> Repository: [Aayushx9/UXPosed](https://github.com/Aayushx9/UXPosed)
 
-**Project site:** `docs/index.html` (not published) · **Repository:** not created · **Colab:** notebook is ready after entering the repository URL once it exists.
+UXPosed scans webpage copy and controls for phrases or attributes associated with potentially manipulative interface patterns. It addresses the need for transparent, reviewable evidence: each result includes a rule, severity cue, and nearby evidence excerpt rather than an opaque model confidence.
 
-![Python rule matches from the offline sample page](assets/plots/darkpatterns-taxonomy-findings.png)
+![UXPosed Gradio app with findings from user-submitted HTML](assets/screenshots/interactive-demo.png)
 
-## Run
+## Features and workflow
+
+- Submit a public webpage URL or paste HTML source.
+- Parse page text and controls with Requests and BeautifulSoup.
+- Apply eight explicit rules covering confirmshaming, hidden opt-in, urgency, forced continuity, sneaking, cancellation friction, misleading button wording, and preselected consent.
+- Display severity, exact evidence context, and rule category in the interactive app.
+- Use the bundled offline checkout fixture for repeatable analysis.
+
+## Run locally
 
 ```bash
+python -m venv .venv
+# Activate the environment, then:
 python -m pip install -r requirements.txt
-python -m src.demo
+python -m src.demo                 # analyze the offline HTML fixture
+python -m src.app                  # launch at http://127.0.0.1:7860
 python -m pytest -q
 ```
 
-Edit `data/sample_checkout.html` to test additional copy locally. `analyze_html()` is deterministic and returns exact evidence snippets. `fetch_html()` restricts inputs to HTTP(S), bounds response size/time, and rejects obvious local hosts; it does not circumvent access controls or execute page scripts.
+URL analysis is optional; it fetches public HTTP(S) pages under size/time bounds. The scanner does not run page JavaScript, bypass access controls, or represent the rendered behavior of a dynamic site.
 
-## Taxonomy and limits
+## Notebook
 
-The current rules cover confirmshaming, hidden opt-in, urgency cues, forced continuity, sneaking, cancellation friction, misleading button wording, and preselected consent. Severity is a transparent review priority, not a legal rating or model probability. Phrase matches are contextual clues; they can be false positives and cannot establish intent, regulatory status, or that a pattern is present in a rendered interface. The sample output detects six rule matches in one intentionally constructed fixture; this is not a prevalence result.
+- Full executable notebook: [`notebooks/FULL_NOTEBOOK_UXPosed.ipynb`](notebooks/FULL_NOTEBOOK_UXPosed.ipynb)
+- [Google Colab link — pending upload of this notebook to the repository](https://colab.research.google.com/github/Aayushx9/UXPosed/blob/main/notebooks/FULL_NOTEBOOK_UXPosed.ipynb)
 
-This is the UXPosed implementation requested for the portfolio. The earlier card claimed a 50-checkout-flow benchmark, but no supporting code or data was found; this implementation reports only the offline fixture. No license is selected pending confirmation of publication rights. See [`DEPLOYMENT.md`](DEPLOYMENT.md).
+The notebook installs project requirements, runs offline and user-supplied HTML through the same rule engine, and launches the app. Colab sharing creates a temporary session URL only.
+
+## Results and limitations
+
+The intentionally constructed offline fixture returns six rule matches. This is a fixture check, not a benchmark or prevalence estimate. Phrase rules may miss paraphrases and produce false positives; severity is a transparent review priority, not a legal rating, model probability, or conclusion about intent. No evidence supporting a prior 50-checkout benchmark was found, so that claim is not carried forward.
+
+## Credits and license
+
+There is no external training dataset; the included checkout HTML is a constructed fixture. No project license has been selected. The Pages website is a static presentation and does not run the Python scanner.
