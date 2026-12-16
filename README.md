@@ -14,7 +14,7 @@ UXPosed helps researchers inspect supplied interface markup for potentially mani
 
 ![UXPosed local analysis flow from HTML to rule matches and human review](assets/readme/uxposed-workflow.svg)
 
-The Python package uses Requests/BeautifulSoup for optional fetching/parsing and a fixed regex/attribute taxonomy. The Pages analyzer accepts pasted HTML or a local `.html` file, strips scripts/styles in a detached browser document, and runs the same rule expressions locally. It does not crawl a URL, execute JavaScript, or upload source.
+The Python package uses BeautifulSoup and a fixed regex/attribute taxonomy. Its optional public-page fetcher uses standard-library HTTP with DNS/IP pinning, rejects non-global addresses, manually rechecks redirects, blocks HTTPS downgrade, and enforces time/body limits. The Pages analyzer accepts pasted HTML or a local `.html` file, strips scripts/styles in a detached browser document, and runs the rule expressions locally; it does not fetch URLs, execute page JavaScript, or upload source.
 
 Rules cover confirmshaming, hidden opt-in, urgency, forced continuity, possible sneaking, cancellation friction, misleading button wording, and preselected consent. The sample checkout fixture produces six matches.
 
@@ -22,7 +22,23 @@ Rules cover confirmshaming, hidden opt-in, urgency, forced continuity, possible 
 
 ## Technology stack
 
-Python, Requests, BeautifulSoup, regular expressions, pandas, and Gradio for the Python analyzer; the supplied-HTML Pages analyzer uses browser-native DOM parsing and JavaScript.
+Python, BeautifulSoup, standard-library HTTP/TLS/IP validation, regular expressions, pandas, Matplotlib, Plotly, and Gradio for the Python analyzer; the supplied-HTML Pages analyzer uses browser-native DOM parsing and JavaScript.
+
+## Python diagnostics application
+
+Run `python -m src.app` for the Gradio review workbench. It accepts pasted/uploaded HTML or bounded public URLs, filters the eight real rules by severity/category, exposes exact evidence, compares two versions, plots actual findings, and exports JSON/CSV. Findings remain human-review cues.
+
+![UXPosed Gradio main interface](screenshots/01-main-interface.png)
+
+![UXPosed actual Python scan with evidence and dynamic severity/category charts](screenshots/02-successful-analysis.png)
+
+![UXPosed selected rule evidence](screenshots/03-evidence-detail.png)
+
+![UXPosed actual before/after rule comparison](screenshots/04-version-comparison.png)
+
+![UXPosed structured JSON export](screenshots/05-json-export.png)
+
+![UXPosed empty-input validation message](screenshots/06-empty-input-error.png)
 
 ## Run locally
 
@@ -38,7 +54,8 @@ python -m http.server 8000 --directory docs   # static website at localhost:8000
 
 ## Notebook and limits
 
-- [Full executable notebook](notebooks/FULL_NOTEBOOK_UXPosed.ipynb) · [Open in Colab](https://colab.research.google.com/github/Aayushx9/UXPosed/blob/main/notebooks/FULL_NOTEBOOK_UXPosed.ipynb)
+- [Updated full executable notebook](notebooks/FULL_NOTEBOOK_UXPosed.ipynb) · [Open in Colab](https://colab.research.google.com/github/Aayushx9/UXPosed/blob/main/notebooks/FULL_NOTEBOOK_UXPosed.ipynb)
+- The original fixture walkthrough is preserved; rule/severity filtering, A/B comparison, report exports, and safe-fetch behavior are integrated in this file.
 - [Compact offline walkthrough](notebooks/demo.ipynb)
 
-Phrase rules can miss paraphrases and context or flag legitimate copy. They do not evaluate screenshots, usability, WCAG conformance, user intent, or legal compliance. The one constructed fixture is not a prevalence sample. The Python URL fetcher has incomplete private-address/redirect checks; do not expose it as a public URL-scanning service until those checks are hardened. No external dataset is used. **Author:** Aayush Bharadwaj. No project license is selected.
+Phrase rules can miss paraphrases and context or flag legitimate copy. They do not evaluate screenshots, usability, WCAG conformance, user intent, or legal compliance. The one constructed fixture is not a prevalence sample. Public URL fetching has strict SSRF controls but should still be used only in a controlled local deployment; pasted/uploaded HTML is the offline path. No external dataset is used. **Author:** Aayush Bharadwaj. No project license is selected.
