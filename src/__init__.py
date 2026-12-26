@@ -1,1 +1,0 @@
-"""UXPosed Python package."""
